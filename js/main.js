@@ -282,7 +282,7 @@
                 row.innerHTML =
                     '<div class="work-row-cover">' +
                         (cover
-                            ? '<img src="' + escapeHtml(imgBest(cover)) + '" alt="' + escapeHtml(project.title) + '" ' + (idx < 2 ? 'fetchpriority="high"' : '') + ' onerror="if(!imgFallback(this))this.style.opacity=0.2">'
+                            ? '<img src="' + escapeHtml(imgBest(cover)) + '" alt="' + escapeHtml(project.title) + '" ' + 'loading="lazy" decoding="async"' + ' onerror="if(!imgFallback(this))this.style.opacity=0.2">'
                             : '<div style="width:100%;height:100%;background:var(--bg-3);display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:13px;letter-spacing:2px">NO IMAGE</div>') +
                     '</div>' +
                     '<div class="work-row-content">' +
@@ -482,31 +482,6 @@
     renderPosters();
     setupReveal();
 
-    // ===== 后台预加载所有产品详情页图片 =====
-    // 用户打开主页后，静默下载所有产品的全部图片到浏览器缓存
-    // 这样点击进入任何产品详情页时图片秒开
-    function preloadAllImages() {
-        if (typeof PROJECTS === 'undefined') return;
-        // 使用 requestIdleCallback 在浏览器空闲时预加载，避免阻塞首屏渲染
-        var preload = function() {
-            PROJECTS.forEach(function(project) {
-                (project.images || []).forEach(function(img) {
-                    var src = typeof img === 'string' ? img : img.src;
-                    if (src) {
-                        var link = document.createElement('link');
-                        link.rel = 'prefetch';
-                        link.href = imgBest(src);
-                        document.head.appendChild(link);
-                    }
-                });
-            });
-        };
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(preload, { timeout: 3000 });
-        } else {
-            setTimeout(preload, 1500);
-        }
-    }
-    preloadAllImages();
+
 
 })();
